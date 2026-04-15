@@ -31,7 +31,7 @@ class AuthController extends Controller
             ], 403);
         }
 
-        // ✅ set online
+        
         $user->is_online = true;
         $user->save();
 

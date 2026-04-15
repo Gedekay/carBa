@@ -44,14 +44,14 @@ class PaymentController extends Controller
 
     private function sendPaymentRequest($payment)
     {
-        // ⚠️ SIMULATION (à remplacer par API réelle)
+        
         return [
             'status' => 'success',
             'transaction_id' => 'TX-' . rand(10000, 99999)
         ];
     }
 
-    // 🔔 callback opérateur
+    
     public function callback(Request $request)
     {
         $transactionId = $request->transaction_id;

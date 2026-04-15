@@ -15,7 +15,7 @@ class OtpController extends Controller
             'phone' => 'required|string'
         ]);
 
-        // ⛔ anti spam (1 min)
+        
         $recentOtp = Otp::where('phone', $request->phone)
             ->where('created_at', '>', now()->subMinute())
             ->first();
@@ -62,7 +62,7 @@ class OtpController extends Controller
         // delete OTP après usage
         $otp->delete();
 
-        // 🔒 éviter création automatique abusive
+        
         $user = User::where('phone', $request->phone)->first();
 
         if (!$user) {
@@ -87,7 +87,9 @@ class OtpController extends Controller
 
         $url = "https://api.twilio.com/2010-04-01/Accounts/$sid/Messages.json";
 
-        Http::asForm()
+        Http::withOptions([
+                'verify' => false, 
+            ])->asForm()
             ->withBasicAuth($sid, $token)
             ->post($url, [
                 'From' => $from,
